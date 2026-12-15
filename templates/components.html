@@ -595,3 +595,14 @@ localizetime(performance.start_time, timezone) %}
 </div>
 
 {%- endmacro %}
+
+{# Link below an embedded file; its label follows where the URL points. #}
+{% macro open_link(url) -%}
+{%- set href = url | replace('/preview', '') -%}
+<p class="mt-2 text-center"><a href="{{ href }}" target="_blank"
+  rel="noopener noreferrer" style="text-decoration: underline;">
+  {%- if 'drive.google.com' in href %}Open in Google Drive
+  {%- elif href.lower().split('?')[0].endswith('.pdf') %}Open PDF in new tab
+  {%- else %}Open in new tab{% endif -%}
+</a></p>
+{%- endmacro %}

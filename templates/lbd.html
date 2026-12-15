@@ -1,5 +1,6 @@
 {% set page_title = lbd.content.title %}
 {% extends "base.html" %}
+{% import "components.html" as components %}
 
 {% block head %}
 
@@ -132,24 +133,20 @@ endif %}
   {% endif %}
   {% if lbd.content.paper_link %}
   <div id="paper" class="collapse">
-    {% set lbd_paper_link_url = lbd.content.paper_link | replace('/preview', '') %}
     <button class="fullscreen-button btn btn-primary mb-3">Fullscreen</button>
     <iframe class="fullscreen-iframe"
       src="{{lbd.content.paper_link}}#embedded=true" width='100%' height='800px'
       allowfullscreen webkitallowfullscreen></iframe>
-    <p class="mt-2 text-center"><a href="{{lbd_paper_link_url}}" target="_blank"
-      rel="noopener noreferrer" style="text-decoration: underline;">Open in Google Drive</a></p>
+    {{ components.open_link(lbd.content.paper_link) }}
   </div>
   {% endif %}
   {% if lbd.content.poster_link %}
   <div id="poster" class="collapse">
-    {% set lbd_poster_link_url = lbd.content.poster_link | replace('/preview', '') %}
     <button class="fullscreen-button btn btn-primary mb-3">Fullscreen</button>
     <iframe class="fullscreen-iframe"
       src="{{lbd.content.poster_link}}#embedded=true" width='100%'
       height='800px' allowfullscreen webkitallowfullscreen></iframe>
-    <p class="mt-2 text-center"><a href="{{lbd_poster_link_url}}" target="_blank"
-      rel="noopener noreferrer" style="text-decoration: underline;">Open in Google Drive</a></p>
+    {{ components.open_link(lbd.content.poster_link) }}
   </div>
   {% endif %}
   {% if lbd.content.youtube_id or lbd.content.bilibili_id %}
